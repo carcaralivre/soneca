@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Soneca",
-  "version": "1.6",
+  "version": "2.0",
   "description": "Coloca para dormir as abas que você não usa há alguns minutos.",
   "browser_specific_settings": {
     "gecko": {
@@ -22,5 +22,5 @@
     ]
   },
   "options_ui": { "page": "options.html" },
-  "icons": { "48": "icons/soneca.svg", "96": "icons/soneca.svg" }
+  "icons": { "128": "icons/soneca.png" }
 }
