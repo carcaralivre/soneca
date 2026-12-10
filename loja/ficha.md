@@ -6,7 +6,7 @@
 - Tags: abas, memória, descartar, desempenho
 - Licença: Mozilla Public License 2.0
 - Site: https://github.com/carcaralivre/soneca · Suporte: (seu e-mail)
-- Ícone: `icone-128.png`
+- Ícone: `icons/soneca.png` (o mesmo ícone da extensão instalada)
 - Capturas: 1) barra com abas 💤 · 2) menu de contexto do ícone com os tempos (você tira)
 
 ## Descrição
