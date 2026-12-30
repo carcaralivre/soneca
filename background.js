@@ -1,4 +1,5 @@
-const PRESETS = [1, 5, 10, 15, 30, 60];
+import { canSleep, DEFAULTS, isIdle, plural, timeChoices } from "./rules.js";
+
 const PREFIX = "💤 ";
 
 function setup() {
@@ -9,14 +10,13 @@ browser.runtime.onInstalled.addListener(setup);
 browser.runtime.onStartup.addListener(setup);
 browser.storage.onChanged.addListener(buildMenu);
 
-// Every half minute: discard the tabs nobody touched for the chosen time.
+// Every half minute: put to sleep the tabs nobody touched for the chosen time.
 
 browser.alarms.onAlarm.addListener(async () => {
   const { minutes } = await browser.storage.local.get(DEFAULTS);
-  const limit = Date.now() - minutes * 60_000;
-  const tabs = await browser.tabs.query({ active: false, discarded: false, audible: false, pinned: false, status: "complete" });
-  for (const tab of tabs) {
-    if (tab.lastAccessed < limit) discard(tab.id);
+  const now = Date.now();
+  for (const tab of await browser.tabs.query({ active: false, discarded: false })) {
+    if (isIdle(tab, minutes, now)) discard(tab.id);
   }
 });
 
@@ -33,12 +33,12 @@ async function buildMenu() {
   await browser.menus.removeAll();
   const item = props => browser.menus.create({ contexts: ["action"], ...props });
 
-  item({ id: "click:discard-current", type: "radio", title: "Clique descarta esta aba", checked: click === "discard-current" });
-  item({ id: "click:discard-others", type: "radio", title: "Clique descarta as outras abas da janela", checked: click === "discard-others" });
+  item({ id: "click:discard-current", type: "radio", title: "Click puts this tab to sleep", checked: click === "discard-current" });
+  item({ id: "click:discard-others", type: "radio", title: "Click puts the window’s other tabs to sleep", checked: click === "discard-others" });
   item({ id: "separator", type: "separator" });
-  item({ id: "minutes", title: "Descartar abas inativas após" });
-  for (const m of [...new Set([...PRESETS, minutes])].sort((a, b) => a - b)) {
-    item({ id: `minutes:${m}`, parentId: "minutes", type: "radio", title: m === 1 ? "1 minuto" : `${m} minutos`, checked: m === minutes });
+  item({ id: "minutes", title: "Put inactive tabs to sleep after" });
+  for (const choice of timeChoices(minutes)) {
+    item({ id: `minutes:${choice}`, parentId: "minutes", type: "radio", title: plural(choice, "minute"), checked: choice === minutes });
   }
 }
 
@@ -61,7 +61,7 @@ async function discardCurrent(tab) {
 
 async function discardOthers(tab) {
   const others = await otherTabs(tab);
-  await Promise.all(others.filter(t => !t.discarded && !t.audible && !t.pinned && t.status === "complete").map(t => discard(t.id)));
+  await Promise.all(others.filter(canSleep).map(t => discard(t.id)));
 }
 
 function setTitle(tabId, func, args = []) {

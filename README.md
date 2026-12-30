@@ -1,29 +1,37 @@
 # Soneca
 
-Extensão para Firefox que coloca para dormir as abas que você não usa há alguns minutos.
+Put tabs you haven’t used for a few minutes to sleep. An extension for Firefox.
 
-- Descarta (descarrega da memória) abas inativas após o tempo escolhido — 5 minutos por padrão.
-- Abas fixadas e abas tocando som nunca são descartadas automaticamente.
-- A aba descartada mantém o ícone e ganha 💤 antes do título. Ao clicar nela, ela recarrega normalmente.
-- Usa o descarte nativo do Firefox (`tabs.discard`), o mesmo do "Descarregar aba".
+## Features
 
-## Uso
+- **Inactive tabs** are unloaded from memory after the time you choose, 5 minutes by default.
+- **Pinned tabs** and **tabs playing sound** are never put to sleep automatically.
+- **Sleeping tabs** keep their icon and get a 💤 before the title. Click one and it reloads as usual.
+- **Native**: uses Firefox’s own tab unloading, the same as **Unload Tab**.
 
-- **Clique** no ícone da barra: descarta a aba atual ou as outras abas da janela, conforme escolhido no menu.
-- **Clique direito** no ícone: escolhe o que o clique faz e o tempo de inatividade (1, 5, 10, 15, 30 ou 60 minutos).
-- Um tempo personalizado pode ser definido em `about:addons` → Soneca → Opções.
+## Usage
 
-## Desenvolvimento
+- **Click** the toolbar button to put this tab, or the window’s other tabs, to sleep.
+- **Right-click** the button to choose what a click does and how long tabs stay awake (1, 5, 10, 15, 30 or 60 minutes).
+- For any other time, go to `about:addons` → Soneca → **Preferences**.
+
+## Privacy
+
+No data leaves the browser.
+
+## Development
 
 ```sh
-npx web-ext lint    # valida
-npx web-ext build   # gera o .zip em web-ext-artifacts/
-npx web-ext sign --channel=unlisted --api-key=… --api-secret=…   # assina e gera o .xpi
-npx web-ext sign --channel=listed --api-key=… --api-secret=…     # submete à revisão da loja (addons.mozilla.org)
+npm ci --ignore-scripts   # install web-ext, in its locked version
+npm test                  # run the tests
+npm run lint              # validate the extension
+npm run build             # build the .zip in web-ext-artifacts/
 ```
 
-Toda alteração precisa de um novo `version` no `manifest.json` antes de assinar.
+## Publishing
 
-## Licença
+Raise `version` in `manifest.json` in the pull request. When it reaches `main`, GitHub Actions runs the checks and publishes the new version, with the listing in `store/amo.json`, on addons.mozilla.org.
+
+## License
 
 [MPL 2.0](LICENSE)

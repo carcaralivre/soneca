@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Soneca",
-  "version": "2.0",
-  "description": "Coloca para dormir as abas que você não usa há alguns minutos.",
+  "version": "2.1",
+  "description": "Put tabs you haven’t used for a few minutes to sleep.",
   "browser_specific_settings": {
     "gecko": {
       "id": "soneca@local",
@@ -12,7 +12,7 @@
   },
   "permissions": ["tabs", "alarms", "storage", "scripting", "menus"],
   "host_permissions": ["<all_urls>"],
-  "background": { "scripts": ["defaults.js", "icon.js", "background.js"] },
+  "background": { "scripts": ["icon.js", "background.js"], "type": "module" },
   "action": {
     "default_title": "Soneca",
     "default_icon": "icons/toolbar-dark.svg",
