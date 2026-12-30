@@ -1,27 +1,25 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <style>
-    :root { color-scheme: light dark; font: message-box; }
-    body { margin: 0; padding: 8px 0; display: grid; gap: 12px; }
-    fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; }
-    legend { padding: 0; margin-bottom: 6px; }
-    input[type="number"] { width: 4em; margin: 0 4px; }
-  </style>
+  <title>Soneca settings</title>
+  <link rel="stylesheet" href="options.css">
 </head>
 <body>
-  <label>
-    Descartar abas inativas após
-    <input id="minutes" type="number" min="1" step="1">
-    minutos
-  </label>
-  <fieldset>
-    <legend>Ao clicar no ícone da barra:</legend>
-    <label><input type="radio" name="click" value="discard-current"> Descartar esta aba</label>
-    <label><input type="radio" name="click" value="discard-others"> Descartar as outras abas da janela</label>
-  </fieldset>
-  <script src="defaults.js"></script>
-  <script src="options.js"></script>
+  <section>
+    <h2>Inactive tabs</h2>
+    <label>
+      Put inactive tabs to sleep after
+      <input id="minutes" type="number" min="1" step="1">
+      minutes
+    </label>
+    <p class="note">Pinned tabs and tabs playing sound stay awake.</p>
+  </section>
+  <section role="radiogroup" aria-labelledby="click-title">
+    <h2 id="click-title">Toolbar button</h2>
+    <label><input type="radio" name="click" value="discard-current"> Put this tab to sleep</label>
+    <label><input type="radio" name="click" value="discard-others"> Put the window’s other tabs to sleep</label>
+  </section>
+  <script type="module" src="options.js"></script>
 </body>
 </html>

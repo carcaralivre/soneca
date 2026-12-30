@@ -1,0 +1,21 @@
+{
+  "name": {
+    "en-US": "Soneca"
+  },
+  "default_locale": "en-US",
+  "summary": {
+    "en-US": "Put tabs you haven’t used for a few minutes to sleep. Inactive tabs are unloaded from memory (after 5 minutes by default) and marked with 💤. Click one to wake it up. Pinned tabs and tabs playing sound stay awake."
+  },
+  "description": {
+    "en-US": "Put tabs you haven’t used for a few minutes to sleep.\n\nFeatures\n- Inactive tabs are unloaded from memory after the time you choose, 5 minutes by default.\n- Pinned tabs and tabs playing sound are never put to sleep automatically.\n- Sleeping tabs keep their icon and get a 💤 before the title. Click one and it reloads as usual.\n- Native: uses Firefox’s own tab unloading, the same as Unload Tab.\n\nUsage\n- Click the toolbar button to put this tab, or the window’s other tabs, to sleep.\n- Right-click the button to choose what a click does and how long tabs stay awake (1, 5, 10, 15, 30 or 60 minutes).\n- For any other time, go to about:addons → Soneca → Preferences.\n\nPrivacy\nNo data leaves the browser."
+  },
+  "categories": [
+    "tabs"
+  ],
+  "homepage": {
+    "en-US": "https://github.com/carcaralivre/soneca"
+  },
+  "version": {
+    "license": "MPL-2.0"
+  }
+}
